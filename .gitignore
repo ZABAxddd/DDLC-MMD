@@ -1,1 +1,8 @@
 *.rpa
+
+# Compiled Ren'Py/Python files
+*.rpyc
+*.pyc
+*.rpyb
+__pycache__/
+.cache/
