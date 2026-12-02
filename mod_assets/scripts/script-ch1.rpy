@@ -6,8 +6,8 @@ label ch1_main:
     play music t2
     show monika 5 zorder 2 at t11
 
-    m "¡Hola de nuevo, [player]!"
-    m "Me alegra ver que no huiste de nosotras. ¡Jajaja!"
+    m "¡Hola de nuevo, [player]!" id ch1_m_1
+    m "Me alegra ver que no huiste de nosotras. ¡Jajaja!" id ch1_m_2
     mc "Nah, no te preocupes."
     mc "Esto puede ser un poco extraño para mí, pero al menos mantengo mi palabra."
     show monika zorder 1 at thide
@@ -25,7 +25,7 @@ label ch1_main:
     n 4c "No sé si planeas venir y pasar el rato, o qué..."
     n "Pero si no nos tomas en serio, entonces no verás el final de esto."
     show monika 2b at l41
-    m "Natsuki, ciertamente tienes una gran boca para alguien que mantiene su colección de manga en el salón del club."
+    m "Natsuki, ciertamente tienes una gran boca para alguien que mantiene su colección de manga en el salón del club." id ch1_m_3
     n 4o "!!M-M-M...!!"
     show monika at lhide
     hide monika
@@ -37,10 +37,10 @@ label ch1_main:
     "Rápidamente derrotada, Natsuki vuelve a su asíento."
     show yuri zorder 2 at t22
     show sayori 2x zorder 3 at f21
-    s "No se preocupen, chicas~"
-    s "[player] siempre da lo mejor mientras se divierta."
-    s "Él me ayuda con trabajos pesados incluso sin preguntar."
-    s "Como cocinar, limpiar mi cuarto..."
+    s "No se preocupen, chicas~" id ch1_s_1
+    s "[player] siempre da lo mejor mientras se divierta." id ch1_s_2
+    s "Él me ayuda con trabajos pesados incluso sin preguntar." id ch1_s_3
+    s "Como cocinar, limpiar mi cuarto..." id ch1_s_4
     show sayori 2a zorder 2 at t21
     show yuri zorder 3 at f22
     y 2m "Cuán confiable..."
@@ -48,25 +48,25 @@ label ch1_main:
     mc "Sayori, es porque tu habitación es muy desordenada, es una distracción."
     mc "Y casí incendiaste tu casa una vez."
     show sayori at s21
-    s 5 "Ah, sí...Ejeje..."
+    s 5 "Ah, sí...Ejeje..." id ch1_s_5
     show yuri zorder 3 at f22
     y 1s "Ustedes dos son realmente buenos amigos, ¿No es así?"
     y "Podría estar un poco celosa..."
     show yuri zorder 2 at t22
     show sayori zorder 3 at f21
-    s 1 "¿Cómo podrías? ¡Tú y [player] pueden ser buenos amigos también!"
+    s 1 "¿Cómo podrías? ¡Tú y [player] pueden ser buenos amigos también!" id ch1_s_6
     show sayori zorder 2 at t21
     show yuri zorder 3 at f22
     y 4b "U-Um..."
     show yuri zorder 2 at t22
     mc "S-Sayori--"
     show sayori zorder 3 at f21
-    s "¿Hmm?"
+    s "¿Hmm?" id ch1_s_7
     show sayori zorder 2 at t21
     mc "..."
     "Como de costumbre, Sayori parece ajena a la extraña situación en la que me acaba de poner."
     show sayori zorder 3 at f21
-    s 4x "¡Oh, oh! Yuri incluso te trajo algo hoy~"
+    s 4x "¡Oh, oh! Yuri incluso te trajo algo hoy~" id ch1_s_8
     show sayori zorder 2 at t21
     show yuri zorder 3 at f22
     y 3n "¡E-Espera! Sayori..."
@@ -76,7 +76,7 @@ label ch1_main:
     y 3o "Um...No realmente..."
     show yuri zorder 2 at t22
     show sayori zorder 3 at f21
-    s 4r "No seas tímida~"
+    s 4r "No seas tímida~" id ch1_s_9
     show sayori zorder 2 at t21
     show yuri zorder 3 at f22
     y "En serio no es nada..."
@@ -88,7 +88,7 @@ label ch1_main:
     y "Uuuuh, qué dilema..."
     show yuri zorder 2 at t22
     show sayori zorder 3 at f21
-    s 1g "¿Eh? Lo siento, Yuri, no estaba pensando..."
+    s 1g "¿Eh? Lo siento, Yuri, no estaba pensando..." id ch1_s_10
     show sayori zorder 1 at thide
     hide sayori
     show yuri zorder 2 at t11
@@ -137,14 +137,14 @@ label ch1_main:
     hide sayori
     hide natsuki
     hide yuri
-    m "Por cierto, ¿Recordaron escribir un poema anoche?"
+    m "Por cierto, ¿Recordaron escribir un poema anoche?" id ch1_m_4
     mc "C-Claro..."
     "Mi relajación termina."
     "No puedo creer que acepté hacer algo tan vergonzoso."
     "No pude encontrar mucha inspiración, ya que nunca he hecho esto antes."
-    m "Bueno, ahora que todos estamos listos, ¿Por qué no lo comparten con alguien más?"
+    m "Bueno, ahora que todos estamos listos, ¿Por qué no lo comparten con alguien más?" id ch1_m_5
     show sayori 4q zorder 2 at t22
-    s "¡No puedo esperar~!"
+    s "¡No puedo esperar~!" id ch1_s_11
     show sayori zorder 1 at thide
     show monika zorder 1 at thide
     hide sayori
@@ -271,8 +271,8 @@ label ch1_end:
     show sayori 2l behind yuri, natsuki at l41
     show yuri zorder 2 at t32
     show natsuki zorder 2 at t33
-    s "¡¡U-Um!!"
-    s "¿Está todo bien...?"
+    s "¡¡U-Um!!" id ch1_s_12
+    s "¿Está todo bien...?" id ch1_s_13
     show sayori 2 at lhide
     hide sayori
     show natsuki zorder 3 at f33
@@ -282,7 +282,7 @@ label ch1_end:
     show natsuki zorder 2 at t33
     y "¡¡N-Natsuki!!"
     show monika 3l behind yuri, natsuki at l41
-    m "Um, Natsuki, eso es un poco--"
+    m "Um, Natsuki, eso es un poco--" id ch1_m_6
     show monika at h41
     show yuri 3p zorder 3 at f32
     show natsuki 1e zorder 3 at f33
@@ -292,7 +292,7 @@ label ch1_end:
     show yuri zorder 2 at t32
     show natsuki zorder 2 at t33
     show sayori 4p behind yuri, natsuki at l41
-    s "¡No me gusta pelear, chicas...!"
+    s "¡No me gusta pelear, chicas...!" id ch1_s_14
     show sayori at lhide
     hide sayori
     show yuri zorder 2 at t21
@@ -340,12 +340,12 @@ label ch1_end:
     scene bg club_day
     show monika 4b zorder 2 at t11
     with wipeleft_scene
-    m "Bien, ¡Todo el mundo!"
-    m "Es tiempo de irnos."
-    m "¿Cómo se sintieron compartiendo sus poemas?"
+    m "Bien, ¡Todo el mundo!" id ch1_m_7
+    m "Es tiempo de irnos." id ch1_m_8
+    m "¿Cómo se sintieron compartiendo sus poemas?" id ch1_m_9
     show monika 4a
     show sayori 4x zorder 2 at t31
-    s "¡Fue muy divertido!"
+    s "¡Fue muy divertido!" id ch1_s_15
     show sayori behind yuri at thide
     show yuri 1i zorder 2 at t31
     hide sayori
@@ -356,13 +356,13 @@ label ch1_end:
     n "Estuvo bien. Bueno, en su mayoría."
     show natsuki zorder 1 at thide
     hide natsuki
-    m 1a "[player], ¿Qué hay de ti?"
+    m 1a "[player], ¿Qué hay de ti?" id ch1_m_10
     mc "...Si, yo diría lo mismo."
     mc "Fue una buena razón para hablar con todas."
-    m 1j "¡Genial!"
-    m 1a "En ese caso, haremos lo mismo mañana."
-    m "Y tal vez aprendas algo de tus amigas, también."
-    m 3b "¡Así tus poemas serán mejores!"
+    m 1j "¡Genial!" id ch1_m_11
+    m 1a "En ese caso, haremos lo mismo mañana." id ch1_m_12
+    m "Y tal vez aprendas algo de tus amigas, también." id ch1_m_13
+    m 3b "¡Así tus poemas serán mejores!" id ch1_m_14
     mc "..."
     show monika zorder 1 at thide
     hide monika
@@ -371,10 +371,10 @@ label ch1_end:
     "Con un poco de suerte, eso significa que al menos puedo hacer un mejor trabajo impresionando a quien quiero impresionar."
     "asíento con nueva determinación."
     show sayori 1x zorder 2 at t11
-    s "¡[player]!"
-    s "¿Listo para caminar a casa?"
+    s "¡[player]!" id ch1_s_16
+    s "¿Listo para caminar a casa?" id ch1_s_17
     mc "Claro, vamos."
-    s 4q "Ejeje~"
+    s 4q "Ejeje~" id ch1_s_18
     "Sayori me mira."
     "Realmente ha pasado un tiempo desde que Sayori y yo pasamos tanto tiempo juntos."
     "Realmente no puedo decir que no estoy disfrutandolo."
@@ -383,26 +383,26 @@ label ch1_end:
     with wipeleft_scene
     mc "Sayori..."
     mc "Acerca de lo que sucedió antes..."
-    s 1b "¿Eh? ¿A qué te refieres?"
+    s 1b "¿Eh? ¿A qué te refieres?" id ch1_s_19
     mc "Ya sabes, entre Yuri y Natsuki."
     mc "¿Pasa seguido?"
-    s 4j "¡No, no, no!"
-    s "Esa es realmente la primera vez que las veo pelear así..."
-    s "Prometo que ambas son personas maravillosas."
+    s 4j "¡No, no, no!" id ch1_s_20
+    s "Esa es realmente la primera vez que las veo pelear así..." id ch1_s_21
+    s "Prometo que ambas son personas maravillosas." id ch1_s_22
     show sayori at s11
-    s 1g "Tú no...No las odias, ¿¿Verdad??"
+    s 1g "Tú no...No las odias, ¿¿Verdad??" id ch1_s_23
     mc "¡No, no las odio!"
     mc "Sólo quiero tu opinión, eso es todo."
     mc "Puedo ver por qué son tus amigas."
     show sayori zorder 2 at t11
-    s 1d "Uff..."
-    s "Sabes, [player]..."
-    s "Es bueno que pueda pasar tiempo contigo en el club."
-    s "Pero creo que verte llevándote bien con todas es lo que me hace más feliz."
-    s 1x "¡Y creo que a todas realmente les gustas, también!"
+    s 1d "Uff..." id ch1_s_24
+    s "Sabes, [player]..." id ch1_s_25
+    s "Es bueno que pueda pasar tiempo contigo en el club." id ch1_s_26
+    s "Pero creo que verte llevándote bien con todas es lo que me hace más feliz." id ch1_s_27
+    s 1x "¡Y creo que a todas realmente les gustas, también!" id ch1_s_28
     mc "¡Eso es--!"
-    s 4q "Ejeje~"
-    s "Cada día va a ser divertido~"
+    s 4q "Ejeje~" id ch1_s_29
+    s "Cada día va a ser divertido~" id ch1_s_30
     mc "Suspiro..."
     "Parece que Sayori todavía no se ha dado cuenta del tipo de situación en la que estoy."
     "Claro, ser amigo de todas es agradable, pero..."
@@ -411,7 +411,7 @@ label ch1_end:
     "Le doy unas palmaditas a Sayori en el hombro."
     "Dije eso más a mí mismo que a ella, pero es fácil usar a Sayori como un monólogo interno a veces."
     show sayori at h11
-    s 1x "¡Vale~!"
+    s 1x "¡Vale~!" id ch1_s_31
     "Si..."
     "¡Hagamoslo!"
     return
@@ -500,7 +500,7 @@ label ch1_end_natsuki:
     "Natsuki mira hacia otro lado, evitando el contacto visual con cualquier persona."
     show natsuki zorder 2 at t22
     show sayori 4x behind yuri at l41
-    s "¡Si! ¡¡Eres naturalmente hermosa, Yuri!!"
+    s "¡Si! ¡¡Eres naturalmente hermosa, Yuri!!" id ch1_s_32
     mc "¡¿Sayori?!"
     show yuri 4c zorder 3 at f21
     y "..."
@@ -508,8 +508,8 @@ label ch1_end_natsuki:
     show yuri at lhide
     hide yuri
     show sayori zorder 3 at f41
-    s 4h "¿Ehh?"
-    s "¡Sólo trataba de ayudar!"
+    s 4h "¿Ehh?" id ch1_s_33
+    s "¡Sólo trataba de ayudar!" id ch1_s_34
     show sayori zorder 2 at t41
     mc "Estoy seguro que lo aprecia, Sayori."
     "Le doy unas palmaditas a Sayori en el hombro."
@@ -518,38 +518,38 @@ label ch1_end_natsuki:
     show monika 4m zorder 2 at t11
     hide sayori
     hide natsuki
-    m "Bueno, ahora que hemos pasado eso..."
-    m 4b "Todos ya leyeron los poemas, ¿Verdad?"
-    m "¡Espero que haya valido la pena!"
-    m 5 "¡Especialmente para ti, [player]!"
-    m "Y para ser honesta..."
-    m "Es un buen cambio de ritmo de la holgazanería a la que estabamos acostumbradas."
-    m "¡Ajajaja!"
+    m "Bueno, ahora que hemos pasado eso..." id ch1_m_15
+    m 4b "Todos ya leyeron los poemas, ¿Verdad?" id ch1_m_16
+    m "¡Espero que haya valido la pena!" id ch1_m_17
+    m 5 "¡Especialmente para ti, [player]!" id ch1_m_18
+    m "Y para ser honesta..." id ch1_m_19
+    m "Es un buen cambio de ritmo de la holgazanería a la que estabamos acostumbradas." id ch1_m_20
+    m "¡Ajajaja!" id ch1_m_21
     mc "Ah, entonces mi unión al club fue responsable de arruinar la atmósfera..."
-    m 1d "¡No, no del todo, no del todo!"
-    m "Todavía hay tiempo antes de irnos a casa."
-    m 1a "Así que relajemonos un poco."
-    m "Por supuesto, además de platicar, hacemos cosas relacionadas con la literatura en el salón del club..."
-    m "Así que tal vez puedas aprovechar la oportunidad de buscar un libro o escribir algo."
-    m 1b "Después de todo, ¡Para eso es el club!"
+    m 1d "¡No, no del todo, no del todo!" id ch1_m_22
+    m "Todavía hay tiempo antes de irnos a casa." id ch1_m_23
+    m 1a "Así que relajemonos un poco." id ch1_m_24
+    m "Por supuesto, además de platicar, hacemos cosas relacionadas con la literatura en el salón del club..." id ch1_m_25
+    m "Así que tal vez puedas aprovechar la oportunidad de buscar un libro o escribir algo." id ch1_m_26
+    m 1b "Después de todo, ¡Para eso es el club!" id ch1_m_27
     show sayori 2j zorder 3 at f31
-    s "¡No estoy de acuerdo, Monika!"
+    s "¡No estoy de acuerdo, Monika!" id ch1_s_35
     show sayori zorder 2 at t31
     show monika zorder 3 at f32
-    m 1d "¿Eh? ¿Sobre qué?"
+    m 1d "¿Eh? ¿Sobre qué?" id ch1_m_28
     show monika zorder 2 at t32
     show sayori zorder 3 at f31
-    s 2i "¡Eso no es lo más importante del Club de Literatura!"
-    s "La cosa más importante..."
+    s 2i "¡Eso no es lo más importante del Club de Literatura!" id ch1_s_36
+    s "La cosa más importante..." id ch1_s_37
     show sayori 4r zorder 3 at hf31
-    s "¡Es divertirse!"
+    s "¡Es divertirse!" id ch1_s_38
     show sayori zorder 2 at t31
     show monika zorder 3 at f32
-    m 2l "Ajaja, claro..."
-    m 2a "Bueno, supongo que por eso eres la vicepresidenta, Sayori."
+    m 2l "Ajaja, claro..." id ch1_m_29
+    m 2a "Bueno, supongo que por eso eres la vicepresidenta, Sayori." id ch1_m_30
     show monika zorder 2 at t32
     show sayori zorder 3 at f31
-    s 4q "Ejeje..."
+    s 4q "Ejeje..." id ch1_s_39
     hide sayori
     hide monika
     with wipeleft
@@ -608,9 +608,9 @@ label ch1_end_yuri:
     n "Fue {i}ella{/i} quien--"
     show natsuki zorder 2 at t22
     show monika 2i zorder 3 at f21
-    m "Natsuki, creo que es suficiente."
-    m "Ambas dijeron algunas cosas que no quisieron decir."
-    m "Yuri se disculpó. ¿No crees que también deberías?"
+    m "Natsuki, creo que es suficiente." id ch1_m_31
+    m "Ambas dijeron algunas cosas que no quisieron decir." id ch1_m_32
+    m "Yuri se disculpó. ¿No crees que también deberías?" id ch1_m_33
     show monika zorder 2 at t21
     show natsuki zorder 3 at f22
     n 1x "¡Nnn...!"
@@ -622,9 +622,9 @@ label ch1_end_yuri:
     show monika zorder 2 at t32
     show natsuki zorder 2 at t33
     show sayori 2h at l41
-    s "¡U-Um!"
-    s "A veces cuando estoy herida..."
-    s "¡Me ayuda dar un paseo y aclararme la cabeza!"
+    s "¡U-Um!" id ch1_s_40
+    s "A veces cuando estoy herida..." id ch1_s_41
+    s "¡Me ayuda dar un paseo y aclararme la cabeza!" id ch1_s_42
     show sayori zorder 2 at t41
     mc "Sayori, ella no necesita--"
     show natsuki zorder 3 at f33
@@ -636,10 +636,10 @@ label ch1_end_yuri:
     "Sin previo aviso, Natsuki toma su propio poema del escritorio y sale corriendo."
     "Al salir, ella arruga el poema y lo arroja a la basura."
     show sayori zorder 3 at f41
-    s 1k "Natsuki..."
+    s 1k "Natsuki..." id ch1_s_43
     show sayori zorder 2 at t41
     show monika zorder 3 at f32
-    m 1r "Ella realmente no necesitaba hacer eso..."
+    m 1r "Ella realmente no necesitaba hacer eso..." id ch1_m_34
     show sayori zorder 1 at thide
     show monika zorder 1 at thide
     hide sayori
@@ -693,12 +693,12 @@ label ch1_end_sayori:
     show sayori 4m behind yuri at l31
     show yuri zorder 2 at t32
     show natsuki zorder 2 at t33
-    s "¡¿Eh?!"
+    s "¡¿Eh?!" id ch1_s_44
     mc "...¡Si!"
     mc "Su pelea está haciendo que Sayori se sienta incómoda."
     mc "¿Cómo pueden ustedes dos seguir luchando cuando saben que hacen que su amiga se sienta así?"
     show sayori zorder 3 at f31
-    s 4d "[player]..."
+    s 4d "[player]..." id ch1_s_45
     show sayori zorder 2 at t31
     show natsuki 4w zorder 3 at f33
     n "Bueno...¡Ese es su problema! Esto no es sobre ella."
@@ -723,7 +723,7 @@ label ch1_end_sayori:
     show natsuki zorder 2 at t33
     show sayori 4p at h31
     stop music
-    s "{i}¡¡Alto!!{/i}"
+    s "{i}¡¡Alto!!{/i}" id ch1_s_46
     show yuri 3f zorder 3 at f32
     show natsuki 1o zorder 3 at f33
     ny "--"
@@ -731,16 +731,16 @@ label ch1_end_sayori:
     show natsuki zorder 2 at t33
     show sayori zorder 3 at f31
     play music t8
-    s 1h "¡Natsuki! ¡Yuri!"
-    s "¡Ustedes son mis amigas!"
-    s 1v "¡Yo sólo quiero que todas se lleven bien y sean felices!"
-    s "Mis amigas son personas maravillosas..."
-    s "¡Y las amo por sus diferencias!"
-    s 1g "Los poemas de Natsuki..."
-    s "¡Son increíbles porque te muestran tantos sentimientos con sólo unas pocas palabras!"
-    s "¡Y los poemas de Yuri son increíbles porque pintan bellas imágenes en tu cabeza!"
-    s 4k "Todas son tan talentosas..."
-    s "...así que, ¿Por qué pelean...?"
+    s 1h "¡Natsuki! ¡Yuri!" id ch1_s_47
+    s "¡Ustedes son mis amigas!" id ch1_s_48
+    s 1v "¡Yo sólo quiero que todas se lleven bien y sean felices!" id ch1_s_49
+    s "Mis amigas son personas maravillosas..." id ch1_s_50
+    s "¡Y las amo por sus diferencias!" id ch1_s_51
+    s 1g "Los poemas de Natsuki..." id ch1_s_52
+    s "¡Son increíbles porque te muestran tantos sentimientos con sólo unas pocas palabras!" id ch1_s_53
+    s "¡Y los poemas de Yuri son increíbles porque pintan bellas imágenes en tu cabeza!" id ch1_s_54
+    s 4k "Todas son tan talentosas..." id ch1_s_55
+    s "...así que, ¿Por qué pelean...?" id ch1_s_56
     show sayori zorder 2 at t31
     show natsuki zorder 3 at f33
     n 1r "P-Porque..."
@@ -749,11 +749,11 @@ label ch1_end_sayori:
     y "Bueno..."
     show yuri zorder 2 at t32
     show sayori zorder 3 at f31
-    s 1j "¡Ademas!"
-    s "¡Natsuki es linda y no hay nada de malo en eso!"
-    s 1i "¡Y los pechos de Yuri son los mismos de siempre!"
+    s 1j "¡Ademas!" id ch1_s_57
+    s "¡Natsuki es linda y no hay nada de malo en eso!" id ch1_s_58
+    s 1i "¡Y los pechos de Yuri son los mismos de siempre!" id ch1_s_59
     show sayori at hf31
-    s 1j "¡¡Grandes y hermosos!!"
+    s 1j "¡¡Grandes y hermosos!!" id ch1_s_60
     show sayori 1i zorder 2 at t31
     show natsuki zorder 3 at f33
     n 1o "..."
@@ -778,22 +778,22 @@ label ch1_end_sayori:
     mc "Entonces, esta es la razón por la cual Sayori es Vicepresidenta..."
     "Le susurro a Monika."
     "Ella asíente a cambio."
-    m 1d "Para ser honesta..."
-    m "Puedo ser una buen líder, y puedo organizar cosas..."
-    m 3e "Pero no soy muy buena con las personas..."
-    m "Ni siquiera pude obligarme a interponerme."
-    m 1m "Como presidenta, eso es un poco embarazoso para mí."
-    m 1l "Ajaja..."
+    m 1d "Para ser honesta..." id ch1_m_35
+    m "Puedo ser una buen líder, y puedo organizar cosas..." id ch1_m_36
+    m 3e "Pero no soy muy buena con las personas..." id ch1_m_37
+    m "Ni siquiera pude obligarme a interponerme." id ch1_m_38
+    m 1m "Como presidenta, eso es un poco embarazoso para mí." id ch1_m_39
+    m 1l "Ajaja..." id ch1_m_40
     mc "Nah..."
     mc "No es como si yo pudiera culparte."
     mc "No pude decir nada, tampoco."
-    m "Bueno..."
-    m 2a "Supongo que eso sólo significa que Sayori es increíble a su manera, ¿No?"
+    m "Bueno..." id ch1_m_41
+    m 2a "Supongo que eso sólo significa que Sayori es increíble a su manera, ¿No?" id ch1_m_42
     mc "Puedes decir eso."
     mc "Ella podría ser una cabeza hueca, pero a veces es extrañamente sospechoso que ella sepa exactamente lo que está haciendo."
-    m 5 "Ya veo~"
-    m "Cuida bien de ella, ¿Vale?"
-    m "Odiaría verla lastimarse."
+    m 5 "Ya veo~" id ch1_m_43
+    m "Cuida bien de ella, ¿Vale?" id ch1_m_44
+    m "Odiaría verla lastimarse." id ch1_m_45
     mc "Ya somos dos..."
     mc "Puedes contar conmigo."
     "Monika me sonríe dulcemente, haciendo que mi estómago se nuble."
