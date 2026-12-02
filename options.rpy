@@ -3,7 +3,7 @@
 ### DO NOT REMOVE OR CHANGE THE ABOVE COMMENT. ###
 
 ## options.rpy
-# This file customizes what your mod is and and how it starts and builds!
+# This file customizes what your mod is and how it starts and builds!
 
 # This controls what your mod is called.
 define config.name = "Doki Doki Literature Club! v3"
@@ -36,7 +36,32 @@ define config.has_music = True
 define config.has_voice = True
 
 # These are the voice files associated with dialogue line identifiers.
-define config.auto_voice = "mod_assets/va/{id}.ogg"
+init python:
+    def resolve_auto_voice(voice_id):
+        if not voice_id:
+            return None
+
+        parts = voice_id.split("_", 2)
+        if len(parts) < 3:
+            return None
+
+        chapter = parts[0]
+        characters = parts[1]
+
+        for character in characters:
+            nested_path = "mod_assets/va/{}/{}/{}.ogg".format(
+                chapter, character, voice_id
+            )
+            if renpy.loadable(nested_path, directory="audio"):
+                return nested_path
+
+        flat_path = "mod_assets/va/{}.ogg".format(voice_id)
+        if renpy.loadable(flat_path, directory="audio"):
+            return flat_path
+
+        return None
+
+    config.auto_voice = resolve_auto_voice
 
 # Seconds to skip at the beginning of each automatically selected voice file.
 define auto_voice_offset = 0.5
@@ -122,7 +147,10 @@ init python:
     renpy.game.preferences.pad_enabled = False
 
     def play_voice_preview():
-        voice_file = "mod_assets/va/ch0_s_1.ogg"
+        voice_file = resolve_auto_voice("ch0_s_1")
+        if voice_file is None:
+            return
+
         voice_offset = max(0.0, float(auto_voice_offset))
         if voice_offset:
             voice_file = "<from {}>{}".format(voice_offset, voice_file)
@@ -131,7 +159,7 @@ init python:
         if voice_delay:
             voice_file = ["<silence {}>".format(voice_delay), voice_file]
 
-        renpy.sound.play(voice_file, channel="voice", synchro_start=False)
+        renpy.sound.play(voice_file, channel="voice")
 
     def game_menu_check():
         if quick_menu: renpy.call_in_new_context('_game_menu')
