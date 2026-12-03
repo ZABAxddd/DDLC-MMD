@@ -55,7 +55,7 @@ init python:
             if renpy.loadable(nested_path, directory="audio"):
                 return nested_path
 
-        flat_path = "mod_assets/va/{}.ogg".format(voice_id)
+        flat_path = "mod_assets/va/{id}.ogg".format(id=voice_id)
         if renpy.loadable(flat_path, directory="audio"):
             return flat_path
 
@@ -63,11 +63,8 @@ init python:
 
     config.auto_voice = resolve_auto_voice
 
-# Seconds to skip at the beginning of each automatically selected voice file.
-define auto_voice_offset = 0.5
-
-# Seconds to wait before resuming automatic voices after Skip ends.
-default persistent.auto_voice_skip_resume_delay = 0.5
+# El slider de retraso se conserva para futuras configuraciones.
+default persistent.auto_voice_skip_resume_delay = 0.0
 
 # This configures what music will play when you launch your mod and in the 
 # main menu.
@@ -147,19 +144,20 @@ init python:
     renpy.game.preferences.pad_enabled = False
 
     def play_voice_preview():
-        voice_file = resolve_auto_voice("ch0_s_1")
-        if voice_file is None:
-            return
+        voice_file = "mod_assets/va/ch0_s_1.ogg"
+        if renpy.loadable("mod_assets/va/ch0/s/ch0_s_1.ogg", directory="audio"):
+            voice_file = "mod_assets/va/ch0/s/ch0_s_1.ogg"
 
-        voice_offset = max(0.0, float(auto_voice_offset))
-        if voice_offset:
-            voice_file = "<from {}>{}".format(voice_offset, voice_file)
+        voice_file = "<from 0.8>{}".format(voice_file) 
 
         voice_delay = max(0.0, float(persistent.auto_voice_skip_resume_delay))
-        if voice_delay:
-            voice_file = ["<silence {}>".format(voice_delay), voice_file]
-
-        renpy.sound.play(voice_file, channel="voice")
+        if voice_delay > 0:
+            renpy.sound.play([
+                "<silence {}>".format(voice_delay),
+                voice_file,
+            ], channel="voice")
+        else:
+            renpy.sound.play(voice_file, channel="voice")
 
     def game_menu_check():
         if quick_menu: renpy.call_in_new_context('_game_menu')
@@ -171,6 +169,73 @@ init python:
             return (width, float(width) / (float(config.screen_width) / float(config.screen_height)))
         else:
             return (float(height) * (float(config.screen_width) / float(config.screen_height)), height)
+
+    def get_voice_auto_file():
+            context = renpy.game.context()
+
+            for voice_id in (
+                getattr(context, "translate_identifier", None),
+                getattr(context, "alternate_translate_identifier", None),
+                getattr(context, "deferred_translate_identifier", None),
+            ):
+                if not voice_id:
+                    continue
+
+                parts = voice_id.split("_", 2)
+                if len(parts) >= 3:
+                    chapter = parts[0]
+                    characters = parts[1]
+
+                    for character in characters:
+                        nested = "mod_assets/va/{}/{}/{}.ogg".format(
+                            chapter, character, voice_id
+                        )
+                        if renpy.loadable(nested, directory="audio"):
+                            return nested
+
+                flat = "mod_assets/va/{id}.ogg".format(id=voice_id)
+                if renpy.loadable(flat, directory="audio"):
+                    return flat
+
+            return None
+
+    def apply_voice_delay():
+        if config.skipping:
+            renpy.sound.stop(channel="voice")
+            return
+
+        if getattr(renpy.context(), "_menu", False):
+            renpy.sound.stop(channel="voice")
+            return
+
+        voice_file = get_voice_auto_file()
+        if voice_file is None:
+            renpy.sound.stop(channel="voice")
+            return
+
+        voice_tag = getattr(store._voice, "tag", None)
+        if voice_tag and voice_tag in persistent._voice_mute:
+            renpy.sound.stop(channel="voice")
+            return
+
+        if voice_tag:
+            volume = persistent._character_volume.get(voice_tag, 1.0)
+            if not volume:
+                renpy.sound.stop(channel="voice")
+                return
+
+        voice_file = "<from 0.8>{}".format(voice_file)
+
+        voice_delay = max(0.0, float(persistent.auto_voice_skip_resume_delay))
+        if voice_delay > 0:
+            renpy.sound.play([
+                "<silence {}>".format(voice_delay),
+                voice_file,
+            ], channel="voice")
+        else:
+            renpy.sound.play(voice_file, channel="voice")
+
+    config.start_interact_callbacks.append(apply_voice_delay)
 
 ## Build configuration #########################################################
 ##
