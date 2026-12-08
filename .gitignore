@@ -6,3 +6,6 @@
 *.rpyb
 __pycache__/
 .cache/
+*.save
+*.persistent
+_mcp/status.json

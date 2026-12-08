@@ -63,6 +63,9 @@ init python:
 
     config.auto_voice = resolve_auto_voice
 
+# Keep native auto-voice playback aligned with the custom playback offset.
+define auto_voice_offset = 0.8
+
 # El slider de retraso se conserva para futuras configuraciones.
 default persistent.auto_voice_skip_resume_delay = 0.0
 default preferences.voice_after_game_menu = True
@@ -141,8 +144,6 @@ define config.predict_statements = 50
 define config.menu_clear_layers = ["front"]
 
 init python:
-    _voice_was_skipping = False
-
     if config.developer:
         config.keymap["rollback"].append("anyrepeat_K_KP_MINUS")
 
@@ -176,38 +177,7 @@ init python:
         else:
             return (float(height) * (float(config.screen_width) / float(config.screen_height)), height)
 
-    def get_voice_auto_file():
-            context = renpy.game.context()
-
-            for voice_id in (
-                getattr(context, "translate_identifier", None),
-                getattr(context, "alternate_translate_identifier", None),
-                getattr(context, "deferred_translate_identifier", None),
-            ):
-                if not voice_id:
-                    continue
-
-                parts = voice_id.split("_", 2)
-                if len(parts) >= 3:
-                    chapter = parts[0]
-                    characters = parts[1]
-
-                    for character in characters:
-                        nested = "mod_assets/va/{}/{}/{}.ogg".format(
-                            chapter, character, voice_id
-                        )
-                        if renpy.loadable(nested, directory="audio"):
-                            return nested
-
-                flat = "mod_assets/va/{id}.ogg".format(id=voice_id)
-                if renpy.loadable(flat, directory="audio"):
-                    return flat
-
-            return None
-
-    def apply_voice_delay():
-        global _voice_was_skipping
-
+    def pause_voice_in_game_menu():
         in_game_menu = getattr(renpy.context(), "_menu", False)
         voice_paused = renpy.music.get_pause(channel="voice")
 
@@ -222,47 +192,8 @@ init python:
 
         if voice_paused:
             renpy.music.set_pause(False, channel="voice")
-            return
 
-        if config.skipping:
-            _voice_was_skipping = True
-            renpy.sound.stop(channel="voice")
-            return
-
-        voice_after_skip = _voice_was_skipping
-        _voice_was_skipping = False
-
-        voice_file = get_voice_auto_file()
-        if voice_file is None:
-            renpy.sound.stop(channel="voice")
-            return
-
-        voice_tag = getattr(store._voice, "tag", None)
-        if voice_tag and voice_tag in persistent._voice_mute:
-            renpy.sound.stop(channel="voice")
-            return
-
-        if voice_tag:
-            volume = persistent._character_volume.get(voice_tag, 1.0)
-            if not volume:
-                renpy.sound.stop(channel="voice")
-                return
-
-        voice_file = "<from 0.8>{}".format(voice_file)
-
-        voice_delay = max(0.0, float(persistent.auto_voice_skip_resume_delay))
-        if voice_after_skip:
-            voice_delay = max(0.05, voice_delay)
-
-        if voice_delay > 0:
-            renpy.sound.play([
-                "<silence {}>".format(voice_delay),
-                voice_file,
-            ], channel="voice")
-        else:
-            renpy.sound.play(voice_file, channel="voice")
-
-    config.start_interact_callbacks.append(apply_voice_delay)
+    config.start_interact_callbacks.append(pause_voice_in_game_menu)
 
 ## Build configuration #########################################################
 ##
