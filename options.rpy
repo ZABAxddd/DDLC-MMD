@@ -65,6 +65,7 @@ init python:
 
 # El slider de retraso se conserva para futuras configuraciones.
 default persistent.auto_voice_skip_resume_delay = 0.0
+default preferences.voice_after_game_menu = True
 
 # This configures what music will play when you launch your mod and in the 
 # main menu.
@@ -200,11 +201,23 @@ init python:
             return None
 
     def apply_voice_delay():
-        if config.skipping:
-            renpy.sound.stop(channel="voice")
+        in_game_menu = getattr(renpy.context(), "_menu", False)
+        voice_paused = renpy.music.get_pause(channel="voice")
+
+        if in_game_menu:
+            if (
+                not voice_paused
+                and getattr(store._voice, "playing_info", None) is not None
+                and renpy.sound.is_playing(channel="voice")
+            ):
+                renpy.music.set_pause(True, channel="voice")
             return
 
-        if getattr(renpy.context(), "_menu", False):
+        if voice_paused:
+            renpy.music.set_pause(False, channel="voice")
+            return
+
+        if config.skipping:
             renpy.sound.stop(channel="voice")
             return
 
