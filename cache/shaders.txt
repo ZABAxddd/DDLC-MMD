@@ -10,6 +10,7 @@ renpy.geometry renpy.matrixcolor renpy.texture
 renpy.geometry renpy.solid
 renpy.geometry renpy.texture
 renpy.imagedissolve
+renpy.imagedissolve renpy.imagedissolve
 renpy.matrixcolor renpy.texture
 renpy.solid
 renpy.texture

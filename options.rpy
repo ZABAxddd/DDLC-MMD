@@ -141,6 +141,11 @@ define config.predict_statements = 50
 define config.menu_clear_layers = ["front"]
 
 init python:
+    _voice_was_skipping = False
+
+    if config.developer:
+        config.keymap["rollback"].append("anyrepeat_K_KP_MINUS")
+
     if len(renpy.loadsave.location.locations) > 1: del(renpy.loadsave.location.locations[1])
     renpy.game.preferences.pad_enabled = False
 
@@ -201,6 +206,8 @@ init python:
             return None
 
     def apply_voice_delay():
+        global _voice_was_skipping
+
         in_game_menu = getattr(renpy.context(), "_menu", False)
         voice_paused = renpy.music.get_pause(channel="voice")
 
@@ -218,8 +225,12 @@ init python:
             return
 
         if config.skipping:
+            _voice_was_skipping = True
             renpy.sound.stop(channel="voice")
             return
+
+        voice_after_skip = _voice_was_skipping
+        _voice_was_skipping = False
 
         voice_file = get_voice_auto_file()
         if voice_file is None:
@@ -240,6 +251,9 @@ init python:
         voice_file = "<from 0.8>{}".format(voice_file)
 
         voice_delay = max(0.0, float(persistent.auto_voice_skip_resume_delay))
+        if voice_after_skip:
+            voice_delay = max(0.05, voice_delay)
+
         if voice_delay > 0:
             renpy.sound.play([
                 "<silence {}>".format(voice_delay),
