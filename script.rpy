@@ -29,7 +29,7 @@ label start:
 
         $ chapter = 0
         call ch0_main from _call_ch0_main
-        call demo_end_label from _call_demo_end_label
+        # call demo_end_label from _call_demo_end_label
 
 
 
