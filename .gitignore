@@ -9,3 +9,7 @@ __pycache__/
 *.save
 *.persistent
 _mcp/status.json
+saves/persistent
+saves/*.save
+_mcp/status.json
+_mcp

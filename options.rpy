@@ -64,7 +64,7 @@ init python:
     config.auto_voice = resolve_auto_voice
 
 # Keep native auto-voice playback aligned with the custom playback offset.
-define auto_voice_offset = 0.8
+define auto_voice_offset = 0.4
 
 # El slider de retraso se conserva para futuras configuraciones.
 default persistent.auto_voice_skip_resume_delay = 0.0
